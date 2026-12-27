@@ -138,11 +138,12 @@ fn dashboard_matches_the_documented_example() {
     assert!(!dashboard.contains('\x1b'));
     let readme = include_str!("../../../README.md");
     let example = readme
-        .split_once("```yaml\n")
-        .unwrap()
-        .1
-        .split_once("```")
-        .unwrap()
-        .0;
-    assert_eq!(example, SUNDAY);
+        .lines()
+        .skip_while(|line| *line != "```yaml")
+        .skip(1)
+        .take_while(|line| *line != "```");
+    assert_eq!(
+        example.collect::<Vec<_>>(),
+        SUNDAY.lines().collect::<Vec<_>>()
+    );
 }
