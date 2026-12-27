@@ -2,7 +2,7 @@
 
 *Schedule a nap in YAML.*
 
-![Build: postponed](https://img.shields.io/badge/build-postponed-slategray)
+[![CI](https://github.com/lorenzh/faultier/actions/workflows/ci.yml/badge.svg)](https://github.com/lorenzh/faultier/actions/workflows/ci.yml)
 ![Coverage: one blanket](https://img.shields.io/badge/coverage-one_blanket-397860)
 ![Uptime: too high](https://img.shields.io/badge/uptime-too_high-c65d32)
 
@@ -21,10 +21,19 @@ Close the other one.
 
 I gave the nap 20 minutes. If I go over, I roll over.
 
-With stable Rust and Cargo installed, run these commands from the repository root.
+[Download Faultier for Windows, Linux or macOS](https://github.com/lorenzh/faultier/releases/latest). Choose `x86_64` for Intel or AMD and `aarch64` for Arm, including Apple silicon.
+
+Extract the archive and open a terminal in the folder with the executable. Use `./faultier` on Linux and macOS or `.\faultier.exe` in PowerShell.
+
+To build from source, install stable Rust and run this from the repository root.
 
 ```sh
 cargo install --locked --path crates/cli
+```
+
+With Faultier on your PATH, try the Sunday workflow.
+
+```sh
 faultier validate examples/sunday.yaml
 faultier run examples/sunday.yaml --fast
 ```
