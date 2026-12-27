@@ -1,0 +1,13 @@
+name: coffee break
+maxConcurrency: 2
+steps:
+  - id: kettle
+    run: rest.wait
+    duration: 3s
+  - id: look-outside
+    run: rest.wait
+    duration: 6s
+  - id: sit-down
+    needs: [kettle, look-outside]
+    run: sofa.claim
+    duration: 2s
