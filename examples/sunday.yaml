@@ -1,0 +1,35 @@
+name: sunday
+timezone: Europe/Berlin
+maxConcurrency: 2
+
+steps:
+  - id: settle-in
+    run: sofa.claim
+    duration: 1m
+    with:
+      spot: warm
+
+  - id: documentary
+    needs: [settle-in]
+    run: tv.play
+    duration: 108m
+    with:
+      topic: deep sea
+      volume: barely audible
+
+  - id: nap
+    needs: [settle-in]
+    run: human.sleep
+    duration: 107m
+    budget: 20m
+    onBudgetExceeded: roll_over
+    retry:
+      on: [doorbell]
+      backoff: 5m
+
+  - id: return-to-work
+    needs: [documentary, nap]
+    gate:
+      approvers: [present_me, future_me]
+      require: all
+      onTimeout: stay_on_sofa
