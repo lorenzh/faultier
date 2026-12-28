@@ -154,6 +154,24 @@ Run `faultier status --watch` in a second pane. This assumes you skipped the adv
 
 Write it down and put the paper under the cushion. You’ll find it the next time you move.
 
+## Roadmap
+
+[v0.1.0](https://github.com/lorenzh/faultier/releases/tag/v0.1.0) was an accident. I meant to write a README. I shipped six binaries.
+
+All remaining releases are confirmed. I’ll start on v0.2.0 next weekend.
+
+| Version | What I’ll add |
+| --- | --- |
+| v0.2.0 | Resume a nap on a different sofa. |
+| v0.3.0 | Enforce quiet hours across the household. |
+| v0.4.0 | Track the mean time between responsibilities. |
+| v0.5.0 | Prevent two people from claiming the same spot on the sofa. |
+| v0.6.0 | Let two agents agree on a film before I wake up. |
+| v0.7.0 | Schedule naps on Kubernetes. |
+| v1.0.0 | Guarantee backward compatibility with the original sofa. |
+
+“Next weekend” is relative to the day you read this.
+
 ## Contributing
 
 Run `cargo test --workspace --locked` and `cargo fmt --all --check`.
